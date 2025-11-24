@@ -12,7 +12,7 @@ exports.checkout = async (req, res, next) => {
 
     if (cartItems.length === 0) {
       await t.rollback();
-      return res.status(400).json({ message: 'Cart is empty' });
+      return res.status(400).json({ message: 'Tu carro está vacío' });
     }
 
     // 2. Calculate Total & Verify Stock
@@ -20,8 +20,8 @@ exports.checkout = async (req, res, next) => {
     for (const item of cartItems) {
       if (item.product.stock < item.quantity) {
         await t.rollback();
-        return res.status(400).json({ 
-          message: `Insufficient stock for product: ${item.product.name}` 
+        return res.status(400).json({
+          message: `Stock insuficiente para el producto: ${item.product.name}`,
         });
       }
       totalAmount += Number(item.product.price) * item.quantity;
@@ -61,7 +61,7 @@ exports.checkout = async (req, res, next) => {
       include: [{ model: OrderItem, as: 'items', include: ['product'] }]
     });
 
-    res.status(201).json({ message: 'Order placed successfully', order: fullOrder });
+    res.status(201).json({ message: 'Pedido registrado con éxito', order: fullOrder });
 
   } catch (error) {
     await t.rollback();
@@ -90,12 +90,12 @@ exports.getOrderById = async (req, res, next) => {
     });
 
     if (!order) {
-      return res.status(404).json({ message: 'Order not found' });
+      return res.status(404).json({ message: 'Orden no encontrada' });
     }
 
     // Ensure user owns the order or is admin
     if (order.userId !== req.user.id && req.user.role !== 'admin') {
-      return res.status(403).json({ message: 'Access denied' });
+      return res.status(403).json({ message: 'Acceso denegado' });
     }
 
     res.json(order);
@@ -131,7 +131,7 @@ exports.updateOrderStatus = async (req, res, next) => {
     
     const order = await Order.findByPk(id);
     if (!order) {
-      return res.status(404).json({ message: 'Order not found' });
+      return res.status(404).json({ message: 'Orden no encontrada' });
     }
 
     order.status = status;

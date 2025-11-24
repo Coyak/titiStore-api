@@ -15,13 +15,13 @@ exports.register = async (req, res, next) => {
 
     // Basic validation
     if (!name || !email || !password) {
-      return res.status(400).json({ message: 'All fields are required' });
+      return res.status(400).json({ message: 'Debes completar todos los campos' });
     }
 
     // Check if user exists
     const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
-      return res.status(400).json({ message: 'Email already in use' });
+      return res.status(400).json({ message: 'El correo ya está registrado' });
     }
 
     // Create user (password hashing handled by model hook)
@@ -34,7 +34,7 @@ exports.register = async (req, res, next) => {
     const token = generateToken(user);
 
     res.status(201).json({
-      message: 'User registered successfully',
+      message: 'Usuario registrado con éxito',
       token,
       user: {
         id: user.id,
@@ -53,23 +53,23 @@ exports.login = async (req, res, next) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(400).json({ message: 'Email and password are required' });
+      return res.status(400).json({ message: 'Debes ingresar correo y contraseña' });
     }
 
     const user = await User.findOne({ where: { email } });
     if (!user) {
-      return res.status(401).json({ message: 'Invalid credentials' });
+      return res.status(401).json({ message: 'Credenciales no válidas' });
     }
 
     const isMatch = await user.validatePassword(password);
     if (!isMatch) {
-      return res.status(401).json({ message: 'Invalid credentials' });
+      return res.status(401).json({ message: 'Credenciales no válidas' });
     }
 
     const token = generateToken(user);
 
     res.json({
-      message: 'Login successful',
+      message: 'Inicio de sesión exitoso',
       token,
       user: {
         id: user.id,

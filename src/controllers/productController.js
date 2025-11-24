@@ -34,7 +34,7 @@ exports.getProductById = async (req, res, next) => {
       include: [{ model: Category, as: 'category' }],
     });
     if (!product) {
-      return res.status(404).json({ message: 'Product not found' });
+      return res.status(404).json({ message: 'Producto no encontrado' });
     }
     res.json(product);
   } catch (error) {
@@ -59,7 +59,7 @@ exports.updateProduct = async (req, res, next) => {
     const { id } = req.params;
     const product = await Product.findByPk(id);
     if (!product) {
-      return res.status(404).json({ message: 'Product not found' });
+      return res.status(404).json({ message: 'Producto no encontrado' });
     }
     await product.update(req.body);
     res.json(product);
@@ -73,10 +73,10 @@ exports.deleteProduct = async (req, res, next) => {
     const { id } = req.params;
     const product = await Product.findByPk(id);
     if (!product) {
-      return res.status(404).json({ message: 'Product not found' });
+      return res.status(404).json({ message: 'Producto no encontrado' });
     }
     await product.destroy();
-    res.json({ message: 'Product deleted' });
+    res.json({ message: 'Producto eliminado' });
   } catch (error) {
     next(error);
   }

@@ -10,20 +10,25 @@ async function seed() {
     console.log('Database cleared and synced!');
 
     // Crear usuarios (los hooks del modelo hashean la contraseña)
-    await User.bulkCreate([
+    await User.bulkCreate(
+      [
+        {
+          name: 'Admin User',
+          email: 'admin@titi.com',
+          passwordHash: '123456',
+          role: 'admin',
+        },
+        {
+          name: 'Pepe User',
+          email: 'pepe@titi.com',
+          passwordHash: '123456',
+          role: 'user',
+        },
+      ],
       {
-        name: 'Admin User',
-        email: 'admin@titi.com',
-        passwordHash: '123456',
-        role: 'admin',
-      },
-      {
-        name: 'Pepe User',
-        email: 'pepe@titi.com',
-        passwordHash: '123456',
-        role: 'user',
-      },
-    ]);
+        individualHooks: true, // ensure beforeCreate runs to hash password
+      }
+    );
 
     console.log('Users created!');
 

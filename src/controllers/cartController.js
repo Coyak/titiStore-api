@@ -19,7 +19,7 @@ exports.addToCart = async (req, res, next) => {
     // Check if product exists
     const product = await Product.findByPk(productId);
     if (!product) {
-      return res.status(404).json({ message: 'Product not found' });
+      return res.status(404).json({ message: 'Producto no encontrado' });
     }
 
     // Check if item already in cart
@@ -50,7 +50,7 @@ exports.updateCartItem = async (req, res, next) => {
     const { quantity } = req.body;
 
     if (quantity < 1) {
-      return res.status(400).json({ message: 'Quantity must be at least 1' });
+      return res.status(400).json({ message: 'La cantidad mínima es 1' });
     }
 
     const cartItem = await CartItem.findOne({
@@ -58,7 +58,7 @@ exports.updateCartItem = async (req, res, next) => {
     });
 
     if (!cartItem) {
-      return res.status(404).json({ message: 'Item not found in cart' });
+      return res.status(404).json({ message: 'El producto no está en tu carro' });
     }
 
     cartItem.quantity = quantity;
@@ -78,10 +78,10 @@ exports.removeCartItem = async (req, res, next) => {
     });
 
     if (!result) {
-      return res.status(404).json({ message: 'Item not found in cart' });
+      return res.status(404).json({ message: 'El producto no está en tu carro' });
     }
 
-    res.json({ message: 'Item removed from cart' });
+    res.json({ message: 'Producto eliminado del carro' });
   } catch (error) {
     next(error);
   }
@@ -92,7 +92,7 @@ exports.clearCart = async (req, res, next) => {
     await CartItem.destroy({
       where: { userId: req.user.id },
     });
-    res.json({ message: 'Cart cleared' });
+    res.json({ message: 'Carro vaciado' });
   } catch (error) {
     next(error);
   }

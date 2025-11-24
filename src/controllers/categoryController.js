@@ -1,6 +1,6 @@
 const { Category, Product } = require('../models');
 
-exports.getAllCategories = async (req, res) => {
+exports.getAllCategories = async (_req, res, next) => {
   try {
     const categories = await Category.findAll();
     res.json(categories);
@@ -13,7 +13,7 @@ exports.createCategory = async (req, res, next) => {
   try {
     const { name, slug } = req.body;
     if (!name || !slug) {
-      return res.status(400).json({ message: 'Name and slug are required' });
+      return res.status(400).json({ message: 'Nombre y slug son obligatorios' });
     }
     const category = await Category.create({ name, slug });
     res.status(201).json(category);
@@ -28,7 +28,7 @@ exports.updateCategory = async (req, res, next) => {
     const { name, slug } = req.body;
     const category = await Category.findByPk(id);
     if (!category) {
-      return res.status(404).json({ message: 'Category not found' });
+      return res.status(404).json({ message: 'Categoría no encontrada' });
     }
     category.name = name || category.name;
     category.slug = slug || category.slug;
@@ -44,10 +44,10 @@ exports.deleteCategory = async (req, res, next) => {
     const { id } = req.params;
     const category = await Category.findByPk(id);
     if (!category) {
-      return res.status(404).json({ message: 'Category not found' });
+      return res.status(404).json({ message: 'Categoría no encontrada' });
     }
     await category.destroy();
-    res.json({ message: 'Category deleted' });
+    res.json({ message: 'Categoría eliminada' });
   } catch (error) {
     next(error);
   }
@@ -60,7 +60,7 @@ exports.getCategoryProducts = async (req, res, next) => {
       include: [{ model: Product, as: 'products' }],
     });
     if (!category) {
-      return res.status(404).json({ message: 'Category not found' });
+      return res.status(404).json({ message: 'Categoría no encontrada' });
     }
     res.json(category.products || []);
   } catch (error) {
